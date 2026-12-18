@@ -1,0 +1,11 @@
+@model RescheduleForm
+@{ViewData["Title"]="Брондау күнін өзгерту";}
+<section class="wrap section"><div class="section-head"><h1>Брондау #@Model.ReservationId күнін өзгерту</h1><a class="text-link" asp-action="Index">← Артқа</a></div>
+<div class="panel form-stack" style="max-width:650px"><p>Тек расталмаған, төленбеген брондау өзгертіледі. Жаңа күндер бос болуы керек.</p>
+<form method="post" asp-action="Reschedule" class="form-stack">
+<div asp-validation-summary="All" class="errors"></div>
+<input asp-for="ReservationId" type="hidden"/>
+<label>Кіру күні</label><input asp-for="CheckIn" id="checkIn" type="date" required/>
+<label>Шығу күні</label><input asp-for="CheckOut" id="checkOut" type="date" required/>
+<label>Қонақ саны</label><input asp-for="GuestCount" type="number" min="1" max="12" required/>
+<button class="btn-gold">Күндерді сақтау</button></form></div></section>

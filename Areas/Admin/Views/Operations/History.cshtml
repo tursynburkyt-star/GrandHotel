@@ -1,0 +1,3 @@
+@model List<GrandHotel.Services.AuditEntry>
+@{ViewData["Title"]=(bool)ViewBag.Errors?"Қателер журналы":"Әрекеттер тарихы";}
+<h1>@ViewData["Title"]</h1><div class="admin-panel table-wrap"><table class="data-table"><thead><tr><th>Күні (UTC)</th><th>Қолданушы</th><th>Әрекет</th><th>HTTP</th><th>Қате</th></tr></thead><tbody>@foreach(var x in Model){<tr><td>@x.Date.ToString("yyyy-MM-dd HH:mm:ss")</td><td>@x.Actor</td><td>@x.Action</td><td>@x.Status</td><td>@x.Error</td></tr>}</tbody></table></div>

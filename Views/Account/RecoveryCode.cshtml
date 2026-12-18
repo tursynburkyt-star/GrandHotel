@@ -1,0 +1,3 @@
+@model string
+@{ViewData["Title"]="Қалпына келтіру коды";}
+<section class="auth-section"><div class="auth-card"><h1>Қалпына келтіру коды</h1><p>Кодты қауіпсіз жерде сақтаңыз. Ол бір рет қолданылады.</p><input readonly value="@Model"/><p><a class="btn-gold" href="@(ViewBag.ContinueUrl as string ?? Url.Action("Index","Home"))">Жалғастыру →</a></p></div></section>

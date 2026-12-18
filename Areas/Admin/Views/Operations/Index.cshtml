@@ -1,0 +1,16 @@
+@model List<ServiceRequest>
+@using GrandHotel.Services
+@{ViewData["Title"]="Қызметтер";}
+<div class="admin-heading"><div><h1>Қызмет сұраныстары</h1><p>Қонақтар жіберген қосымша қызметтерге сұраныстарды басқару.</p></div><a class="btn-small" asp-area="" asp-controller="HotelServices" asp-action="Index">Қызметтер каталогы</a></div>
+<div class="stats-grid">
+<div class="stat"><small>Барлық сұраныстар</small><strong>@Model.Count</strong></div>
+<div class="stat"><small>Күтуде</small><strong>@Model.Count(x=>x.Status=="Pending")</strong></div>
+<div class="stat"><small>Орындалуда</small><strong>@Model.Count(x=>x.Status=="InProgress")</strong></div>
+</div>
+@if(Model.Count==0){<div class="admin-panel service-empty"><div class="service-icon" aria-hidden="true">✦</div><h2>Әзірге қызмет сұраныстары жоқ.</h2><p>Клиент брондауы расталған соң қызметке сұраныс жібере алады. Жаңа сұраныстар осы жерде пайда болады.</p><a class="btn-small" asp-area="Admin" asp-controller="Reservations" asp-action="Index">Брондауларды қарау</a></div>}
+else{<div class="admin-panel table-wrap"><table class="data-table"><thead><tr><th>Бөлме</th><th>Қонақ</th><th>Қызмет</th><th>Күйі</th><th>Әрекет</th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td>№@x.Reservation.Room.Number <small>#@x.ReservationId</small></td><td>@x.Reservation.Guest.FullName</td><td><span data-interface-text>@ServiceCatalog.Label(x.Service)</span></td><td><span class="status @x.Status.ToLowerInvariant()">@ServiceCatalog.Status(x.Status)</span></td><td>
+@if(x.Status is "Done" or "Cancelled"){<span data-interface-text>Аяқталды</span>}
+else{<form asp-action="Status" method="post" class="service-status-form"><input type="hidden" name="id" value="@x.Id"/><select name="status"><option value="Pending" selected="@(x.Status=="Pending")">Күтуде</option><option value="InProgress" selected="@(x.Status=="InProgress")">Орындалуда</option><option value="Done">Орындалды</option><option value="Cancelled">Бас тартылды</option></select><button class="btn-small">Сақтау</button></form>}
+</td></tr>}
+</tbody></table></div>}

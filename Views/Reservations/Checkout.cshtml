@@ -1,0 +1,15 @@
+@model Reservation
+@{ViewData["Title"]="Төлем рәсімдеу";}
+<section class="wrap section"><div class="section-head"><div><div class="eyebrow">SECURE CHECKOUT</div><h1>Төлем рәсімдеу</h1><p>Төлем тәсілін таңдаңыз.</p></div><a asp-action="Index" class="text-link">← Менің брондауларым</a></div>
+<div class="checkout-grid"><form method="post" asp-action="RequestPayment" enctype="multipart/form-data" class="panel form-stack checkout-form"><input type="hidden" name="id" value="@Model.Id"/>
+<div class="payment-warning">Оқу жобасы: онлайн төлемдер тек демо режимінде. Нақты карта деректерін енгізбеңіз.</div>
+<label class="payment-option"><input type="radio" name="method" value="CardDemo" checked/><span><strong>Visa / Mastercard — демо</strong><small>Тестілік карта</small></span><b>VISA</b></label>
+<label class="payment-option"><input type="radio" name="method" value="QrDemo"/><span><strong>Kaspi QR — демо</strong><small>Нақты ақша алынбайды.</small></span><b class="red-qr">QR</b></label>
+<label class="payment-option"><input type="radio" name="method" value="Transfer"/><span><strong>Банктік аударым</strong><small>Әкімші түбіртекті тексереді.</small></span></label>
+<label class="payment-option"><input type="radio" name="method" value="Cash"/><span><strong>Қолма-қол</strong><small>Қонақүйге келгенде төлеу</small></span></label>
+<div data-method-panel="CardDemo" class="demo-card"><small>GRAND HOTEL / TEST CARD</small><strong>•••• •••• •••• 4242</strong><small>DEMO CUSTOMER &nbsp; / &nbsp; 12/29</small></div>
+<div data-method-panel="QrDemo" class="qr-panel" hidden><img src="~/images/demo-qr.png" alt="DEMO QR" width="160" height="160"/><p>Бұл QR тек демонстрация. Төлем жасауға арналмаған.</p></div>
+<div data-method-panel="Transfer" hidden><p>Тестілік түбіртекті таңдаңыз. Нақты банк деректерін жібермеңіз.</p><label for="receipt">Түбіртек (PDF, JPG, PNG; 5 МБ дейін)</label><input id="receipt" name="receipt" type="file" accept=".pdf,.jpg,.jpeg,.png" disabled/></div>
+<div data-method-panel="Cash" hidden><p>Төлемді әкімші тіркейді.</p></div>
+<button class="btn-gold" type="submit">Төлемді рәсімдеу →</button></form>
+<aside class="room-card checkout-summary"><div class="photo"><img src="@((string)ViewBag.PhotoUrl)" alt="@Model.Room.RoomType.Name"/></div><div class="room-body"><div class="eyebrow">BOOKING #@Model.Id</div><h2>@Model.Room.RoomType.Name · №@Model.Room.Number</h2><p>@Model.CheckIn.ToString("dd.MM.yyyy") — @Model.CheckOut.ToString("dd.MM.yyyy")</p><p>@((Model.CheckOut-Model.CheckIn).Days) түн · @Model.GuestCount адам</p><div class="price-total">Жалпы құны: <strong>@Model.Total.ToString("N0") ₸</strong></div></div></aside></div></section>

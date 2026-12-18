@@ -1,0 +1,25 @@
+@model List<ServiceRequest>
+@using GrandHotel.Services
+@{ViewData["Title"]="Қызметтер";var bookings=(List<Reservation>)ViewBag.Bookings;}
+<section class="page-banner"><div class="wrap"><div class="eyebrow light">GRAND HOTEL</div><h1>Қонақүй қызметтері</h1><p>Демалысыңызға қосымша қызмет таңдаңыз.</p></div></section>
+<section class="wrap section">
+<div class="panel service-intro"><h2>Қалай тапсырыс беруге болады?</h2><p>Қызметті таңдаңыз, брондауыңызды белгілеңіз және сұраныс жіберіңіз. Әкімші сұранысты қарап, орындалу күйін жаңартады. Қосымша ақы болса, әкімшімен келісіледі.</p>
+@if(!User.Identity!.IsAuthenticated){<a class="btn-navy" asp-controller="Account" asp-action="Login">Кіру</a>}
+else if(User.IsInRole("Client") && bookings.Count==0){<p>Сұраныс жіберу үшін әкімші растаған брондау қажет.</p><a class="btn-navy" asp-controller="Reservations" asp-action="Index">Менің брондауларым</a>}
+else if(User.IsInRole("Admin")){<a class="btn-navy" asp-area="Admin" asp-controller="Operations" asp-action="Index">Қызмет сұраныстарын басқару</a>}
+</div>
+<div class="room-grid service-grid">
+@foreach(var item in ServiceCatalog.All){
+ var eligible=bookings.Where(b=>ServiceCatalog.CanRequest(item.Key,b.Status)).ToList();
+ <article class="room-card service-card"><div class="service-icon" aria-hidden="true">@item.Icon</div><h3>@item.Name</h3><p>@item.Description</p>
+ @if(eligible.Count>0){<form asp-action="SubmitRequest" method="post"><input type="hidden" name="service" value="@item.Key"/><label>Брондауды таңдаңыз</label><select name="reservationId" required>@foreach(var b in eligible){<option value="@b.Id">№@b.Room.Number · #@b.Id</option>}</select><button class="btn-gold">Сұраныс жіберу</button></form>}
+ else{<small>@(item.Key=="Room cleaning"?"Check-in кейін қолжетімді.":"Расталған брондаудан кейін қолжетімді.")</small>}
+ </article>
+}
+</div>
+@if(User.IsInRole("Client")){
+ <h2>Менің қызмет сұраныстарым</h2>
+ @if(Model.Count==0){<div class="panel">Әзірге қызмет сұраныстары жоқ.</div>}
+ else{<div class="panel table-wrap"><table class="data-table"><thead><tr><th>Брондау</th><th>Бөлме</th><th>Қызмет</th><th>Күйі</th></tr></thead><tbody>@foreach(var x in Model){<tr><td>#@x.ReservationId</td><td>№@x.Reservation.Room.Number</td><td><span data-interface-text>@ServiceCatalog.Label(x.Service)</span></td><td><span class="status @x.Status.ToLowerInvariant()">@ServiceCatalog.Status(x.Status)</span></td></tr>}</tbody></table></div>}
+}
+</section>

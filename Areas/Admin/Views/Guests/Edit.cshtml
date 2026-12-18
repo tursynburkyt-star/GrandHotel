@@ -1,0 +1,3 @@
+@model GuestForm
+@{ViewData["Title"]="Қонақты өзгерту";}
+<div class="admin-heading"><h1>Қонақты өзгерту</h1><a class="text-link" asp-action="Index">← Артқа</a></div><form asp-action="Edit" method="post" class="admin-panel form-stack edit-form"><div asp-validation-summary="All" class="errors"></div><input asp-for="Id" type="hidden"/><label asp-for="FullName">Аты-жөні</label><input asp-for="FullName" required/><label asp-for="Phone">Телефон</label><input asp-for="Phone" type="tel" required/><button class="btn-gold">Сақтау</button></form>
